@@ -1,6 +1,6 @@
 # This file adds preprocessor macros to deal with directories
 
-#TODO: when building for windows or for a package put absolute directories for
+# TODO: when building for windows or for a package put absolute directories for
 # where the package will actualy install. Same for cmakes from copiing files
 # (see pilot cmake scripts) !URGENT
 
@@ -28,6 +28,4 @@ target_compile_definitions(
     TEXTURES_SOURCE_DIR="${CMAKE_CURRENT_BINARY_DIR}/pilot/resources/textures/")
 
 target_compile_definitions(
-	ui 
-	PRIVATE
-	WEBSITE_SOURCE_DIR="${CMAKE_CURRENT_BINARY_DIR}/pilot/ui/")
+  ui PRIVATE WEBSITE_SOURCE_DIR="${CMAKE_CURRENT_BINARY_DIR}/pilot/ui/")

@@ -150,7 +150,8 @@ add_subdirectory("${CMAKE_SOURCE_DIR}/modules/iom")
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/modules/render")
 
-add_subdirectory("${CMAKE_SOURCE_DIR}/modules/ui")
+set(BIRD_WEBSITE_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/pilot/ui")
+add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/bird")
 
 # add_subdirectory("${CMAKE_SOURCE_DIR}/tests")
 

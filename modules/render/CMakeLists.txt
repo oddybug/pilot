@@ -19,15 +19,10 @@ set(RENDERER_SRC
     "${CMAKE_CURRENT_SOURCE_DIR}/src/entity.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/camera.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/object.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/material.c"
-
-    )
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/material.c")
 
 add_library(render ${RENDERER_SRC})
 
 target_include_directories(render PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
-target_include_directories(render PRIVATE "${THIRD_PARTY_DIR}/glad/include"
-                                          "${EGL_INCLUDE_DIRS}")
-
-target_link_libraries(render PRIVATE generic GL ${EGL_LIBRARIES} cglm)
+target_link_libraries(render PRIVATE generic GL ${EGL_LIBRARIES} cglm glad)

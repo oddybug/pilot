@@ -11,16 +11,15 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 set(THIRD_PARTY_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
 
-#string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
+# string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
 #
-#if(build_type_lower STREQUAL "debug")
-#  message(STATUS "AddressSanitizer (ASan) enabled")
+# if(build_type_lower STREQUAL "debug") message(STATUS "AddressSanitizer (ASan)
+# enabled")
 #
-#  add_compile_options(-fsanitize=address -fno-omit-frame-pointer
-#                      -fsanitize-address-use-after-scope)
+# add_compile_options(-fsanitize=address -fno-omit-frame-pointer
+# -fsanitize-address-use-after-scope)
 #
-#  add_link_options(-fsanitize=address)
-#endif()
+# add_link_options(-fsanitize=address) endif()
 
 #
 # CEF_ROOT setup. This variable must be set to locate the binary distribution.
@@ -125,6 +124,23 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile")
 endif()
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/cglm")
+
+# add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/tomlc")
+
+add_subdirectory(third_party/glad/cmake)
+
+glad_add_library(
+  glad
+  STATIC
+  API
+  egl=1.5
+  gl:compatibility=4.6
+  EXTENSIONS
+  EGL_EXT_image_dma_buf_import
+  EGL_KHR_image
+  EGL_KHR_image_base
+  EGL_KHR_image_pixmap
+  GL_EXT_EGL_image_storage)
 
 # add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/assimp")
 

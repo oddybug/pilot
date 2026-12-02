@@ -17,15 +17,10 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(EGL REQUIRED egl)
 
 # lib src
-set(IOM_SRC
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/io_manager.c"
-    "${THIRD_PARTY_DIR}/glad/src/egl.c" "${THIRD_PARTY_DIR}/glad/src/gl.c")
+set(IOM_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/io_manager.c")
 
 add_library(iom STATIC ${IOM_SRC})
 
 target_include_directories(iom PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
-target_include_directories(iom PRIVATE "${THIRD_PARTY_DIR}/glad/include"
-                                       "${EGL_INCLUDE_DIRS}")
-
-target_link_libraries(iom PRIVATE generic SDL3::SDL3 GL ${EGL_LIBRARIES})
+target_link_libraries(iom PRIVATE generic SDL3::SDL3 GL ${EGL_LIBRARIES} glad)

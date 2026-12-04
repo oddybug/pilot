@@ -1,3 +1,4 @@
+#include "io_manager.h"
 
 #include "SDL3/SDL_error.h"
 #include "SDL3/SDL_events.h"
@@ -12,8 +13,6 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_mouse.h>
-
-#include "io_manager.h"
 
 #include "data/serial.h"
 #include "log.h"
@@ -350,15 +349,17 @@ void iom_target_z(s32 id, s32 z) {
   targets[id].z = z;
 };
 
-s32 iom_create_target() {
-  if (serial == NULL) {
+s32 iom_create_target() { // this metodology for creating ids is terrible
+  if (serial == NULL) {   // serial is not tested
     serial = gen_serial_create_from(1);
   }
 
-  assert(serial != NULL);
+  assert(serial != NULL); // this is ok
 
   s32 id;
-  if (gen_serial_stamp(serial, &id) != 0)
+  if (gen_serial_stamp(serial, &id) != 0) // I want to delete targets to. When
+                                          // a serial is removed. Maybe a clear
+                                          // solution is a linked list
     return -1;
 
   return id;

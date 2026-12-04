@@ -26,7 +26,7 @@ add_executable(pilot "${APP_SOURCES}")
 target_include_directories(pilot PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include"
                                          "${THIRD_PARTY_DIR}/stb")
 
-target_link_libraries(pilot PRIVATE ui iom render generic cglm SDL3::SDL3)
+target_link_libraries(pilot PRIVATE bird iom render generic cglm SDL3::SDL3)
 
 # CEF
 
@@ -37,7 +37,7 @@ if(OS_LINUX)
                                          BUILD_WITH_INSTALL_RPATH FALSE)
 
   set(PILOT_BUILD_PATHS
-      "$<TARGET_FILE_DIR:ui>" "$<TARGET_FILE_DIR:cglm>"
+      "$<TARGET_FILE_DIR:bird>" "$<TARGET_FILE_DIR:cglm>"
       "$<TARGET_FILE_DIR:generic>" "$<TARGET_FILE_DIR:SDL3::SDL3>"
       "${CEF_TARGET_OUT_DIR}")
 

@@ -98,31 +98,6 @@ endif()
 # Display configuration settings.
 print_cef_config()
 
-#
-# Define the API documentation target.
-#
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile")
-  find_package(Doxygen)
-  if(DOXYGEN_FOUND)
-    add_custom_target(
-      apidocs ALL
-      # Generate documentation in the docs/html directory.
-      COMMAND "${DOXYGEN_EXECUTABLE}" Doxyfile
-      # Write a docs/index.html file.
-      COMMAND ${CMAKE_COMMAND} -E make_directory docs
-      COMMAND
-        ${CMAKE_COMMAND} -E echo
-        "<html><head><meta http-equiv=\"refresh\" content=\"0;URL='html/index.html'\"/></head></html>"
-        > docs/index.html
-      WORKING_DIRECTORY "${CEF_ROOT}"
-      COMMENT "Generating API documentation with Doxygen..."
-      USES_TERMINAL VERBATIM)
-  else()
-    message(WARNING "Doxygen must be installed to generate API documentation.")
-  endif()
-endif()
-
 add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/cglm")
 
 # add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/tomlc")
@@ -150,8 +125,13 @@ add_subdirectory("${CMAKE_SOURCE_DIR}/modules/iom")
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/modules/render")
 
-add_subdirectory("${CMAKE_SOURCE_DIR}/modules/ui")
+set(BIRD_WEBSITE_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/pilot/ui")
+add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/bird")
 
 # add_subdirectory("${CMAKE_SOURCE_DIR}/tests")
 
 include(cmake/directories.cmake)
+
+option(BUILD_DOCS "Build Doxygen documentation" ON)
+
+include(cmake/doxygen.cmake)

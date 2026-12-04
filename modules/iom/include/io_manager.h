@@ -37,7 +37,7 @@ void iom_resize_target(s32 id, struct rect_T bounds);
 s32 iom_create_target();
 
 void iom_set_target(s32 id, struct rect_T bounds, s32 z,
-                           void (*iom_callback_fn)(SDL_Event *e));
+                    void (*iom_callback_fn)(SDL_Event *e));
 
 void iom_target_z(s32 id, s32 z);
 

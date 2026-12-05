@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 4.3)
 
 # Project name. TODO: Change this line to match your project name when you copy
 # this file.
-project(pilot LANGUAGES C CXX)
+project(
+  pilot
+  VERSION 0.0.1
+  LANGUAGES C CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 

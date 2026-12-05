@@ -1,32 +1,38 @@
-[[dep]]
-name = "SDL 3.4"
-dir = "SDL3"
-[dep.urls]
-all = "https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.0.tar.gz"
+#[[dep]]
+#name = "SDL 3.4"
+#dir = "SDL3"
+#[dep.urls]
+#all = "https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.0.tar.gz"
+#
+#[[dep]]
+#name = "cglm"
+#dir = "cglm"
+#[dep.urls]
+#all = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz"
+#
+#[[dep]]
+#name = "Chromium Embedded Framework"
+#dir = "cef"
+#[dep.urls]
+#linux = "https://cef-builds.spotifycdn.com/cef_binary_158.0.6%2Bg23f1736%2Bchromium-158.0.8127.89_linux64.tar.bz2"
+#
+#[[dep]]
+#name = "Glad"
+#dir = "glad"
+#[dep.urls]
+#all = "https://github.com/Dav1dde/glad/archive/refs/tags/v2.0.8.tar.gz"
+#
+#[[dep]]
+#name = "STB Utils"
+#dir = "stb"
+#[dep.urls]
+#all = "https://raw.githubusercontent.com/nothings/stb/master/stb_image.h"
 
 [[dep]]
-name = "cglm"
-dir = "cglm"
+name = "Unity Testing"
+dir = "unity"
 [dep.urls]
-all = "https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz"
-
-[[dep]]
-name = "Chromium Embedded Framework"
-dir = "cef"
-[dep.urls]
-linux = "https://cef-builds.spotifycdn.com/cef_binary_158.0.6%2Bg23f1736%2Bchromium-158.0.8127.89_linux64.tar.bz2"
-
-[[dep]]
-name = "Glad"
-dir = "glad"
-[dep.urls]
-all = "https://github.com/Dav1dde/glad/archive/refs/tags/v2.0.8.tar.gz"
-
-[[dep]]
-name = "STB Utils"
-dir = "stb"
-[dep.urls]
-all = "https://raw.githubusercontent.com/nothings/stb/master/stb_image.h"
+all = "https://github.com/ThrowTheSwitch/Unity/archive/refs/tags/v2.7.0.tar.gz"
 
 
 

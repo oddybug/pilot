@@ -127,6 +127,7 @@ add_subdirectory("${CMAKE_SOURCE_DIR}/modules/render")
 
 set(BIRD_WEBSITE_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/pilot/ui")
 add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/bird")
+add_subdirectory("${CMAKE_SOURCE_DIR}/third_party/unity")
 
 # add_subdirectory("${CMAKE_SOURCE_DIR}/tests")
 
@@ -135,3 +136,7 @@ include(cmake/directories.cmake)
 option(BUILD_DOCS "Build Doxygen documentation" ON)
 
 include(cmake/doxygen.cmake)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests/generic)
+endif()

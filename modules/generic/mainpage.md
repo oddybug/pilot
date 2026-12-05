@@ -17,4 +17,5 @@ interface are discussed here.
   library, not by the user.
 - When deleting data from any structure, the user shall receive the memory
   address of the data so they can handle it.
-- Keep data structures simple. Pass function pointers in function calls.
+- Keep data structures simple.
+- Use asserts when possible and the addition of them holds meaning

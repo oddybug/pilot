@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief Priority Queue type and its functions.
+ */
+
 #ifndef PRIORITY_QUEUE_H
 #define PRIORITY_QUEUE_H
 
@@ -14,8 +19,8 @@ typedef void *(*gen_cmp_T)(void *a, void *b);
 /**
  * @brief Generates a priority queue
  *
- * @param q
- * @param max_elements Sets the maximum size of the queue
+ * @param q Pointer to the queue which should be generated.
+ * @param max_elements Sets the maximum size of the queue.
  * @param cmp Pointer to function for comparing values. See defenition of
  * gen_cmp_T
  * @return 0 on succes and -1 on error
@@ -32,7 +37,8 @@ s32 gen_priority_q_new(priority_q_T *q, u32 max_elements, gen_cmp_T cmp);
 s32 gen_priority_q_push(priority_q_T q, void *value);
 
 /**
- * @brief Pop a value from the queue
+ * @brief Pop a value from the queue. Note that the value is not freed. The
+ * pointer to the value must be freed by the caller.
  *
  * @param q The queue from which a value should be popped
  * @param value Pointer to the value
@@ -59,7 +65,8 @@ s32 gen_priority_q_peek(priority_q_T q, void **value);
 s32 gen_priority_q_size(priority_q_T q, u32 *size);
 
 /**
- * @brief Free the queue
+ * @brief Free the queue. Note that the values are not freed. The pointer to the
+ * value must be freed by the caller.
  *
  * @param q The queue which should be freed
  * @return 0 on on succes and -1 on error

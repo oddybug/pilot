@@ -32,6 +32,10 @@ typedef char32_t c32;
 typedef float f32;
 typedef double f64;
 
+// Booleans
+
+typedef bool b;
+
 #ifdef __cplusplus
 }
 #endif

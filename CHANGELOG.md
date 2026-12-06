@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Project is now under MIT License.
+- Generic now has bitset_*_T type. Check bitset.h for more details of the API.
+
 ### Fixed
 
 - `make docs` now do not overwrite build type over an existing build.

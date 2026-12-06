@@ -141,5 +141,6 @@ option(BUILD_DOCS "Build Doxygen documentation" ON)
 include(cmake/doxygen.cmake)
 
 if(BUILD_TESTING)
+  enable_testing()
   add_subdirectory(tests/generic)
 endif()

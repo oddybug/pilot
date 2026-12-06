@@ -1,5 +1,7 @@
 #include "generic.h"
 
+#include "log.h"
+
 #include <errno.h>
 #include <malloc.h>
 
